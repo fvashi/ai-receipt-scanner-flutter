@@ -1,0 +1,7 @@
+import '../entities/auth_user.dart';
+
+abstract interface class AuthRepository {
+  Stream<AuthUser?> get authStateChanges;
+  Future<AuthUser> signInWithGoogle();
+  Future<void> signOut();
+}

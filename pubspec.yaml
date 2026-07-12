@@ -1,0 +1,88 @@
+name: receipt_ai
+description: "AI-powered receipt scanner and expense tracker."
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.10.1
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # UI
+  google_fonts: ^6.2.1
+  shimmer: ^3.0.0
+  fl_chart: ^0.69.0
+
+  # State management
+  flutter_bloc: ^9.1.1
+  equatable: ^2.0.7
+
+  # Navigation
+  go_router: ^14.6.3
+
+  # Dependency injection
+  get_it: ^8.0.3
+  injectable: ^2.5.0
+
+  # Firebase
+  firebase_core: ^3.13.1
+  firebase_auth: ^5.5.4
+  google_sign_in: ^6.2.2
+
+  # AI
+  google_generative_ai: ^0.4.7
+
+  # Camera / media
+  image_picker: ^1.1.2
+
+  # Local storage
+  isar: ^3.1.0
+  isar_flutter_libs: ^3.1.0
+  path_provider: ^2.1.5
+
+  # Utilities
+  intl: ^0.20.2
+  csv: ^6.0.0
+  share_plus: ^10.1.4
+
+  # Device capability / connectivity
+  permission_handler: ^12.0.3
+  connectivity_plus: ^7.2.0
+
+# isar_flutter_libs 3.1.0+1's Android build.gradle has no `namespace` and
+# pins compileSdkVersion 30, which AGP 8+ can't build against (resource
+# linking fails on android:attr/lStar). Vendored + patched locally until
+# upstream ships a fix — see third_party/isar_flutter_libs/README.md.
+dependency_overrides:
+  isar_flutter_libs:
+    path: third_party/isar_flutter_libs
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  build_runner: ^2.4.13
+  injectable_generator: ^2.4.1
+  isar_generator: ^3.1.0
+  flutter_launcher_icons: ^0.14.4
+  flutter_native_splash: ^2.4.7
+
+flutter:
+  uses-material-design: true
+
+flutter_launcher_icons:
+  android: true
+  ios: true
+  image_path: "assets/icon/launcher_icon.png"
+  min_sdk_android: 21
+  remove_alpha_ios: true
+  background_color_ios: "#F8F7FF"
+
+flutter_native_splash:
+  color: "#FFFFFF"
+  android_12:
+    color: "#FFFFFF"
+  android: true
+  ios: true
